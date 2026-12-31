@@ -1,337 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Navdurga Stories Collection | Juei Pathak</title>
-<meta name="description" content="The Navdurga Stories Collection by Juei Pathak — illustrated Indian mythology-inspired children's story books.">
-<meta name="keywords" content="Navdurga stories, Juei Pathak, children's books, mythology stories, concept art">
-<meta name="author" content="Juei Pathak">
-<meta property="og:title" content="The Navdurga Stories Collection">
-<meta property="og:description" content="A visual storybook collection inspired by the nine forms of Navdurga.">
-<meta property="og:image" content="./books/1 Shailaputri.jpg">
-<meta property="og:type" content="website">
-<link rel="canonical" href="https://juei.co.in/stories.html">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#07111f">
 
-<link href="./dflip/css/dflip.min.css" rel="stylesheet" type="text/css">
-<link href="./dflip/css/themify-icons.min.css" rel="stylesheet" type="text/css">
+  <title>Stories | Juei Pathak</title>
+  <meta name="description" content="The Navdurga Stories Collection by Juei Pathak: illustrated Indian mythology-inspired children’s stories you can read in a 3D flipbook.">
+  <meta name="author" content="Juei Pathak">
+  <link rel="canonical" href="https://juei.co.in/stories.html">
 
-<style>
-    /* Center the collection and wrap the items */
-    .book-collection {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        justify-content: center;
-        padding: 30px 10px;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-    .book-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 250px; /* Standard width for a cover */
-        text-align: center;
-        text-decoration: none; /* Remove link underline */
-        color: #333;
-        transition: transform 0.2s;
-    }
-    .book-item:hover {
-        transform: translateY(-5px); /* Lift effect on hover */
-        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-    
-    /* Style for the actual flipbook cover thumbnail */
-    ._df_thumb {
-        width: 100%;
-        height: 350px; /* Set a consistent height for all covers */
-        background-size: cover;
-        background-position: center;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        border-radius: 8px;
-        margin-bottom: 15px;
-        cursor: pointer;
-    }
-    
-    .book-title {
-        font-family: Arial, sans-serif;
-        font-size: 1.1em;
-        font-weight: 600;
-        padding: 0 5px;
-    }
-    h1 {
-        text-align: center;
-        font-family: 'Georgia', serif;
-        margin-bottom: 20px;
-    }
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Navdurga Stories Collection | Juei Pathak">
+  <meta property="og:description" content="Illustrated stories inspired by the nine forms of Navdurga, in a 3D flipbook.">
+  <meta property="og:url" content="https://juei.co.in/stories.html">
+  <meta property="og:image" content="https://juei.co.in/assets/books/shailaputri/cover.webp">
 
-    .story-preview-modal {
-        position: fixed;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: rgba(0,0,0,0.72);
-        z-index: 1000;
-        padding: 24px;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.2s ease;
-    }
-
-    .story-preview-modal.is-open {
-        opacity: 1;
-        pointer-events: auto;
-    }
-
-    .story-preview-panel {
-        width: min(980px, 100%);
-        background: #fff;
-        border-radius: 12px;
-        position: relative;
-        padding: 24px;
-        box-shadow: 0 20px 80px rgba(0,0,0,0.45);
-    }
-
-    .story-preview-header h2 {
-        margin: 0 0 16px;
-        font-size: 1.25rem;
-    }
-
-    .story-preview-body {
-        min-height: min(720px, 80vh);
-    }
-
-    #story-preview-frame {
-        width: 100%;
-        min-height: min(720px, 78vh);
-        border: 0;
-        background: #eee;
-    }
-
-    .story-preview-close {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        border: 0;
-        background: #eee;
-        color: #222;
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        cursor: pointer;
-        font-size: 28px;
-        line-height: 1;
-    }
-
-    @media (max-width: 640px) {
-        .story-preview-panel {
-            padding: 16px;
-        }
-
-        .story-preview-body {
-            min-height: 500px;
-        }
-
-        #story-preview-frame {
-            min-height: 500px;
-        }
-    }
-</style>
-
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/stories.css">
 </head>
 <body>
-<h2><a href="https://juei.co.in" style="text-decoration:none;">&larr; Go back to my Website</a></h2>
-<h1>The Navdurga Stories Collection</h1>
 
-<div class="book-collection">
-    
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/1 Shailaputri.pdf"
-            data-thumb="./books/1 Shailaputri.jpg"
-            data-title="1. Shailaputri">
-        </div>
-        <div class="book-title">I. Shailaputri</div>
-    </a>
+  <!-- Icon sprite (inline, so no icon font or icon library is loaded) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+    <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="13" rx="2"/><path d="M8 18l4-4 3 3 2-2 4 4"/><path d="M19 8v6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 5v16"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  </svg>
 
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/2 Brahmacharini.pdf"
-            data-thumb="./books/2 Brahmacharini.jpg"
-            data-title="2. Brahmacharini">
-        </div>
-        <div class="book-title">2. Brahmacharini</div>
-    </a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/3 Chandraghanta.pdf"
-            data-thumb="./books/3 Chandraghanta.jpg"
-            data-title="3. Chandraghanta">
-        </div>
-        <div class="book-title">3. Chandraghanta</div>
-    </a>
-
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/4 Kushmanda.pdf"
-            data-thumb="./books/4 Kushmanda.jpg"
-            data-title="4. Kushmanda">
-        </div>
-        <div class="book-title">4. Kushmanda</div>
-    </a>
-    
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/5 Skandamata.pdf"
-            data-thumb="./books/5 Skandamata.jpg"
-            data-title="5. Skandamata">
-        </div>
-        <div class="book-title">5. Skandamata</div>
-    </a>
-
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/6 Katyayini.pdf"
-            data-thumb="./books/6 Katyayini.jpg"
-            data-title="6. Katyayini">
-        </div>
-        <div class="book-title">6. Katyayini</div>
-    </a>
-
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/7 Kalratri.pdf"
-            data-thumb="./books/7 Kalratri.jpg"
-            data-title="7. Kalratri">
-        </div>
-        <div class="book-title">7. Kalratri</div>
-    </a>
-
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/8 Mahagauri.pdf"
-            data-thumb="./books/8 Mahagauri.jpg"
-            data-title="8. Mahagauri">
-        </div>
-        <div class="book-title">8. Mahagauri</div>
-    </a>
-
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/9 Siddhidatri.pdf"
-            data-thumb="./books/9 Siddhidatri.jpg"
-            data-title="9. Siddhidatri">
-        </div>
-        <div class="book-title">9. Siddhidatri</div>
-    </a>
-
-</div>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "The Navdurga Stories Collection",
-  "description": "A collection of illustrated stories inspired by the Navdurga theme.",
-  "author": {
-    "@type": "Person",
-    "name": "Juei Pathak"
-  },
-  "mainEntity": {
-    "@type": "CreativeWorkSeries",
-    "name": "The Navdurga Stories Collection"
-  }
-}
-</script>
-<h1>Children's Stories</h1>
-
-<div class="book-collection">
-    
-    <a class="book-item" href="javascript:void(0)">
-        <div 
-            class="_df_thumb lazy-story-thumb"
-            data-pdf="./books/Junglat-Kay-Challay.pdf"
-            data-thumb="./books/Junglat Kay Challay.jpg"
-            data-title="Junglat Kay Challay?">
-        </div>
-        <div class="book-title">Junglat Kay Challay?</div>
-    </a>
-</div>
-
-<div id="story-preview-modal" class="story-preview-modal" aria-hidden="true">
-    <div class="story-preview-panel">
-        <button id="story-preview-close" class="story-preview-close" aria-label="Close preview">×</button>
-        <div class="story-preview-header">
-            <h2 id="story-preview-title">Story Preview</h2>
-        </div>
-        <div class="story-preview-body">
-            <iframe id="story-preview-frame" title="Story PDF preview" loading="lazy"></iframe>
-        </div>
+  <header class="site-header" id="site-header">
+    <div class="brand-bar">
+      <a class="brand-link" href="index.html">Juei Pathak</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        <span>Menu</span>
+      </button>
     </div>
-</div>
 
-<script>
-(function () {
-  const modal = document.getElementById('story-preview-modal');
-  const frame = document.getElementById('story-preview-frame');
-  const title = document.getElementById('story-preview-title');
-  const closeBtn = document.getElementById('story-preview-close');
+    <div class="profile">
+      <img src="assets/img/my-profile-img.webp" width="132" height="132" alt="Portrait of Juei Pathak" loading="lazy" decoding="async">
+      <p class="name"><a href="index.html">Juei Pathak</a></p>
+      <p class="role">2D Concept Artist, Pune</p>
+    </div>
 
-  document.querySelectorAll('._df_thumb.lazy-story-thumb').forEach(function (thumb) {
-    const cover = thumb.dataset.thumb;
-    if (cover) {
-      thumb.style.backgroundImage = 'url("' + cover + '")';
-    }
-  });
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#hero"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Home</a></li>
+        <li><a href="index.html#about"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>About</a></li>
+        <li><a href="index.html#resume"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>Resume</a></li>
+        <li><a href="index.html#portfolio"><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg>Portfolio</a></li>
+        <li><a href="stories.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Stories</a></li>
+        <li><a href="index.html#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a></li>
+      </ul>
+      <ul class="social-list">
+        <li><a href="https://www.instagram.com/pixel_pioneer_gallery/" rel="noopener noreferrer" target="_blank">Instagram</a></li>
+        <li><a href="https://www.artstation.com/jueipathak" rel="noopener noreferrer" target="_blank">ArtStation</a></li>
+        <li><a href="https://www.linkedin.com/in/juei-pathak-55b60927b/" rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  function openPreview(bookItem) {
-    const thumb = bookItem.querySelector('._df_thumb.lazy-story-thumb');
-    const pdf = thumb && thumb.dataset.pdf;
-    const pdfTitle = thumb && thumb.dataset.title;
+  <main class="site-main" id="main">
+    <section class="section" aria-labelledby="stories-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h1 id="stories-title">Stories</h1>
+          <p>Illustrated stories inspired by the nine forms of Navdurga, and a children’s tale. Choose a cover to open the book.</p>
+        </div>
 
-    if (!pdf) {
-      return;
-    }
+        <noscript><p>Enable JavaScript to open the flipbook. The covers are still shown below.</p></noscript>
 
-    title.textContent = pdfTitle || 'Story Preview';
-    frame.src = pdf;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-  }
+        <h2 class="shelf-heading">The Navdurga Stories Collection</h2>
+        <ul class="shelf">
+          <li><button class="book-card" type="button" data-slug="shailaputri" data-title="1. Shailaputri" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/shailaputri/cover.webp" width="480" height="681" alt="Cover of 1. Shailaputri" loading="lazy" decoding="async">
+            <span class="title">1. Shailaputri</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="brahmacharini" data-title="2. Brahmacharini" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/brahmacharini/cover.webp" width="480" height="681" alt="Cover of 2. Brahmacharini" loading="lazy" decoding="async">
+            <span class="title">2. Brahmacharini</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="chandraghanta" data-title="3. Chandraghanta" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/chandraghanta/cover.webp" width="480" height="681" alt="Cover of 3. Chandraghanta" loading="lazy" decoding="async">
+            <span class="title">3. Chandraghanta</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="kushmanda" data-title="4. Kushmanda" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/kushmanda/cover.webp" width="480" height="681" alt="Cover of 4. Kushmanda" loading="lazy" decoding="async">
+            <span class="title">4. Kushmanda</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="skandamata" data-title="5. Skandamata" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/skandamata/cover.webp" width="480" height="681" alt="Cover of 5. Skandamata" loading="lazy" decoding="async">
+            <span class="title">5. Skandamata</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="katyayini" data-title="6. Katyayini" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/katyayini/cover.webp" width="480" height="681" alt="Cover of 6. Katyayini" loading="lazy" decoding="async">
+            <span class="title">6. Katyayini</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="kalratri" data-title="7. Kalratri" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/kalratri/cover.webp" width="480" height="681" alt="Cover of 7. Kalratri" loading="lazy" decoding="async">
+            <span class="title">7. Kalratri</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="mahagauri" data-title="8. Mahagauri" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/mahagauri/cover.webp" width="480" height="681" alt="Cover of 8. Mahagauri" loading="lazy" decoding="async">
+            <span class="title">8. Mahagauri</span><span class="meta">21 pages</span></button></li>
+          <li><button class="book-card" type="button" data-slug="siddhidatri" data-title="9. Siddhidatri" data-pages="21" data-ratio="0.705">
+            <img class="cover" src="assets/books/siddhidatri/cover.webp" width="480" height="681" alt="Cover of 9. Siddhidatri" loading="lazy" decoding="async">
+            <span class="title">9. Siddhidatri</span><span class="meta">21 pages</span></button></li>
+        </ul>
 
-  function closePreview() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    frame.src = '';
-  }
+        <h2 class="shelf-heading">Children’s stories</h2>
+        <ul class="shelf">
+          <li><button class="book-card" type="button" data-slug="junglat-kay-challay" data-title="Junglat Kay Challay?" data-pages="24" data-ratio="0.726">
+            <img class="cover" src="assets/books/junglat-kay-challay/cover.webp" width="480" height="661" alt="Cover of Junglat Kay Challay?" loading="lazy" decoding="async">
+            <span class="title">Junglat Kay Challay?</span><span class="meta">24 pages</span></button></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-  document.querySelectorAll('.book-item').forEach(function (bookItem) {
-    bookItem.addEventListener('click', function (event) {
-      event.preventDefault();
-      openPreview(bookItem);
-    });
-  });
+  <footer class="site-footer">
+    <p>© 2026 Juei Pathak. All rights reserved.</p>
+    <p>Template: <a href="https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/" rel="noopener noreferrer" target="_blank">iPortfolio by BootstrapMade</a></p>
+  </footer>
 
-  closeBtn.addEventListener('click', closePreview);
-  modal.addEventListener('click', function (event) {
-    if (event.target === modal) {
-      closePreview();
-    }
-  });
-})();
-</script>
+  <!-- 3D flipbook reader -->
+  <dialog id="reader" class="reader" aria-labelledby="reader-title">
+    <div class="reader-inner">
+      <div class="reader-bar">
+        <h2 class="reader-title" id="reader-title"></h2>
+        <p class="reader-count" id="reader-count" aria-live="polite"></p>
+        <button class="dlg-btn" type="button" data-action="close" aria-label="Close reader">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
 
+      <div class="reader-stage">
+        <div class="book" id="book"></div>
+        <img class="single-page" id="single-page" alt="" hidden>
+      </div>
+
+      <div class="reader-controls">
+        <button class="turn-btn" type="button" data-action="prev">
+          <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg><span>Previous</span>
+        </button>
+        <div class="reader-progress" id="reader-progress" aria-hidden="true"><span></span></div>
+        <button class="turn-btn" type="button" data-action="next">
+          <span>Next</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg>
+        </button>
+      </div>
+
+      <p class="reader-hint">Click a page edge, swipe, or use the arrow keys to turn pages.</p>
+    </div>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/flipbook.js" defer></script>
 </body>
 </html>
