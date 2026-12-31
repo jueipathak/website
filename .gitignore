@@ -1,0 +1,10 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Large source files that are not served (keep PDFs outside the repo)
+*.pdf
+!assets/img/JueiCV.pdf
