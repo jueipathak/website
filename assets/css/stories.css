@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Stories page: cover shelf and 3D flipbook reader
+   Loaded only on stories.html, after main.css.
+   ========================================================================== */
+
+/* ---------- Cover shelf ---------- */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.book-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.book-card .cover {
+  width: 100%;
+  height: auto;
+  border-radius: 6px 10px 10px 6px;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.05), 8px 10px 22px rgb(7 17 31 / 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.book-card:hover .cover {
+  transform: translateY(-4px);
+  box-shadow: 8px 14px 28px rgb(7 17 31 / 0.3);
+}
+.book-card .title {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.book-card .meta {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.shelf-heading { margin: 3rem 0 1.5rem; }
+.shelf-heading:first-child { margin-top: 0; }
+
+/* ---------- Reader dialog ---------- */
+.reader {
+  --ratio: 0.705;
+  /* Book height: fits the viewport, and the width fits too */
+  --h: min(calc(100vh - 11rem), calc((100vw - 2rem) / (2 * var(--ratio))));
+  overflow: hidden;
+  background: #0b1524;
+}
+
+.reader-inner {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100%;
+  padding: 0.75rem clamp(0.75rem, 3vw, 2rem);
+}
+
+.reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.reader-title {
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 1.15rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reader-count {
+  margin: 0;
+  color: var(--night-soft);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.reader-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0.5rem 0;
+}
+
+/* The 3D book. Perspective gives the page turn its depth. */
+.book {
+  position: relative;
+  height: var(--h);
+  width: calc(var(--h) * 2 * var(--ratio));
+  max-width: 100%;
+  perspective: 2400px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.book.is-closed { translate: -25% 0; }
+.book.is-end { translate: 25% 0; }
+.book { transition: translate 0.6s ease; }
+.book.no-anim,
+.book.no-anim .sheet { transition: none; }
+
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.25, 1);
+  will-change: transform;
+}
+.sheet.is-flipped { transform: rotateY(-180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f7f4ec;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.face.front { border-radius: 0 8px 8px 0; }
+.face.back {
+  border-radius: 8px 0 0 8px;
+  transform: rotateY(180deg);
+}
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+/* Soft shade at the spine so the pages look bound */
+.face.front::after,
+.face.back::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+}
+.face.front::after {
+  left: 0;
+  background: linear-gradient(to right, rgb(0 0 0 / 0.22), rgb(0 0 0 / 0));
+}
+.face.back::after {
+  right: 0;
+  background: linear-gradient(to left, rgb(0 0 0 / 0.22), rgb(0 0 0 / 0));
+}
+.face.blank { background: #efebe0; }
+
+/* Spine line and page-stack shadow on the book */
+.book::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgb(0 0 0 / 0.35);
+  z-index: 0;
+  pointer-events: none;
+}
+.book { filter: drop-shadow(0 18px 26px rgb(0 0 0 / 0.5)); }
+
+/* Single-page view for small screens */
+.single-page {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 11rem);
+  border-radius: 8px;
+  background: #f7f4ec;
+  object-fit: contain;
+  box-shadow: 0 18px 30px rgb(0 0 0 / 0.5);
+}
+
+.reader-progress {
+  grid-column: 2;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #22344d;
+}
+.reader-progress > span {
+  display: block;
+  height: 100%;
+  width: var(--progress, 0%);
+  background: var(--spark);
+  transition: width 0.3s ease;
+}
+
+.reader-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+.turn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.turn-btn:hover { background: rgb(255 255 255 / 0.22); }
+.turn-btn:disabled { opacity: 0.35; cursor: default; }
+.turn-btn:disabled:hover { background: rgb(255 255 255 / 0.12); }
+
+.reader-hint {
+  margin: 0.5rem 0 0;
+  color: var(--night-soft);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+@media (max-width: 719px) {
+  .reader-hint { display: none; }
+  .turn-btn span { display: none; }
+  .turn-btn { width: 44px; padding: 0; justify-content: center; }
+  .reader-title { font-size: 1rem; }
+  .reader-count { font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .sheet,
+  .reader-progress > span { transition: none !important; }
+}
